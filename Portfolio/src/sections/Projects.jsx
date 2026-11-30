@@ -14,6 +14,14 @@ const projects = [
     stack: ['React', 'Node.js', 'Express', 'MongoDB'],
     demo: 'https://wingsearch.vercel.app/', code: 'https://github.com/ImTreisis/WingSearch', mark: 'W↗',
   },
+  {
+    number: '04', title: 'PixelVault', kind: 'Digital game marketplace',
+    description: 'Search the game catalogue, compare seller offers, and try a simulated checkout. Your cart is saved between visits, and sample game keys are available in your order history.',
+    stack: ['React', 'TypeScript', 'PHP', 'Laravel', 'PostgreSQL'],
+    demo: 'https://game-marketplace-one.vercel.app/',
+    code: 'https://github.com/ImTreisis/GameMarketplace',
+    mark: 'PV',
+  },
 ];
 
 const ExternalLink = ({ href, children, className = '' }) => (
@@ -86,7 +94,7 @@ const Projects = () => (
         </div>
       </article>
 
-      <div className="grid gap-5 md:grid-cols-2">
+      <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
         {projects.map((project) => (
           <motion.article key={project.number} initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: .45 }} className="project-card cut-corner flex min-h-[360px] flex-col p-6 md:p-8">
             <div className="mb-12 flex items-start justify-between">
