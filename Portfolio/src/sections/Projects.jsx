@@ -3,19 +3,26 @@ import SectionWrapper from '../components/SectionWrapper';
 
 const projects = [
   {
-    number: '02', title: 'Growix', kind: 'Marketplace · Client project',
-    description: 'A home for dance workshops: organisers publish sessions while dancers discover, save and book the ones they love.',
-    stack: ['React', 'Node.js', 'Express', 'MongoDB'],
-    demo: 'https://www.growix.lt/', code: 'https://github.com/ImTreisis/Growix', mark: 'G/',
+    number: '02', title: 'Treisis Scrape', kind: 'Web crawler & scraper · Python CLI',
+    description: 'Crawls internal links, scrapes content with CSS selectors, and exports JSON. Includes a LiveScore module that can refresh football match data on a schedule.',
+    stack: ['Python', 'Requests', 'Beautiful Soup', 'argparse'],
+    code: 'https://github.com/ImTreisis/ScraperCrawler',
+    mark: 'TS',
   },
   {
-    number: '03', title: 'WingSearch', kind: 'Travel · Web app',
+    number: '03', title: 'Growix', kind: 'Marketplace · Client project',
+    description: 'A home for dance workshops: organisers publish sessions while dancers discover, save and book the ones they love.',
+    stack: ['React', 'Node.js', 'Express', 'MongoDB'],
+    demo: 'https://growix-ten.vercel.app/', code: 'https://github.com/ImTreisis/Growix', mark: 'G/',
+  },
+  {
+    number: '04', title: 'WingSearch', kind: 'Travel · Web app',
     description: 'A flight-fare finder built to make comparing routes, keeping favourites and tracking travel options feel straightforward.',
     stack: ['React', 'Node.js', 'Express', 'MongoDB'],
     demo: 'https://wingsearch.vercel.app/', code: 'https://github.com/ImTreisis/WingSearch', mark: 'W↗',
   },
   {
-    number: '04', title: 'PixelVault', kind: 'Digital game marketplace',
+    number: '05', title: 'PixelVault', kind: 'Digital game marketplace',
     description: 'Search the game catalogue, compare seller offers, and try a simulated checkout. Your cart is saved between visits, and sample game keys are available in your order history.',
     stack: ['React', 'TypeScript', 'PHP', 'Laravel', 'PostgreSQL'],
     demo: 'https://game-marketplace-one.vercel.app/',
@@ -94,21 +101,23 @@ const Projects = () => (
         </div>
       </article>
 
-      <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {projects.map((project) => (
-          <motion.article key={project.number} initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: .45 }} className="project-card cut-corner flex min-h-[360px] flex-col p-6 md:p-8">
-            <div className="mb-12 flex items-start justify-between">
+          <motion.article key={project.number} initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: .45 }} className="project-card cut-corner flex flex-col p-4 sm:p-5">
+            <div className="mb-4 flex items-center justify-between">
               <span className="project-index">PROJECT / {project.number}</span>
-              <span className="font-mono text-3xl font-bold tracking-tighter text-white/20">{project.mark}</span>
+              <span className="font-mono text-xl font-bold tracking-tighter text-white/20" aria-hidden="true">{project.mark}</span>
             </div>
-            <p className="mb-2 font-mono text-[.62rem] uppercase tracking-[.12em] text-[#aaa9a2]">{project.kind}</p>
-            <h3 className="display-title text-5xl md:text-6xl">{project.title}</h3>
-            <p className="mt-4 max-w-lg text-sm leading-7 text-[#aaa9a2]">{project.description}</p>
-            <div className="mt-6 flex flex-wrap gap-2">
-              {project.stack.map((tech) => <span key={tech} className="border border-white/10 px-2.5 py-1 font-mono text-[.6rem] text-white/65">{tech}</span>)}
+            <p className="mb-1.5 font-mono text-[.62rem] uppercase tracking-[.12em] text-[#aaa9a2]">{project.kind}</p>
+            <h3 className="display-title text-4xl">{project.title}</h3>
+            <p className="mt-2.5 text-sm leading-6 text-[#aaa9a2]">{project.description}</p>
+            <div className="mb-4 mt-3 flex flex-wrap gap-1.5">
+              {project.stack.map((tech) => <span key={tech} className="border border-white/10 px-2 py-0.5 font-mono text-[.6rem] text-white/65">{tech}</span>)}
             </div>
-            <div className="mt-auto flex gap-5 border-t border-white/10 pt-5 font-mono text-[.66rem] font-bold uppercase tracking-wider">
-              <ExternalLink href={project.demo} className="text-[#f4e400] hover:text-white">Live site</ExternalLink>
+            <div className="mt-auto flex gap-4 border-t border-white/10 pt-3 font-mono text-[.66rem] font-bold uppercase tracking-wider">
+              {project.demo && (
+                <ExternalLink href={project.demo} className="text-[#f4e400] hover:text-white">Live site</ExternalLink>
+              )}
               <ExternalLink href={project.code} className="text-white/60 hover:text-white">Source</ExternalLink>
             </div>
           </motion.article>
